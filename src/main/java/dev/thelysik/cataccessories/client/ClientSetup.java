@@ -5,7 +5,6 @@ import dev.thelysik.cataccessories.data.ModAttachments;
 import dev.thelysik.cataccessories.network.AccessoryPackets;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.api.distmarker.Dist;
@@ -13,20 +12,19 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid=CatAccessories.MOD_ID, value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
 public final class ClientSetup {
     public static final KeyMapping OPEN_MENU = new KeyMapping("key.cataccessories.open",
-            net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
-            net.minecraft.network.chat.Component.translatable("key.categories.misc").getString().isEmpty()
-                    ? net.minecraft.network.chat.Component.translatable("key.categories.misc").getString()
-                    : net.minecraft.network.chat.Component.translatable("key.categories.misc").getString(),
+            KeyConflictContext.IN_GAME, net.minecraft.network.chat.Component.translatable("key.categories.misc").getString().isEmpty()
+            ? net.minecraft.network.chat.Component.translatable("key.categories.misc").getString()
+            : net.minecraft.network.chat.Component.translatable("key.categories.misc").getString(),
             net.minecraft.network.chat.Component.translatable("key.categories.misc").getString());
+
     @SubscribeEvent public static void registerKeys(RegisterKeyMappingsEvent event) { event.register(OPEN_MENU); }
 
     @EventBusSubscriber(modid=CatAccessories.MOD_ID, value=Dist.CLIENT)
