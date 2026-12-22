@@ -1,0 +1,19 @@
+{
+  "screen.cataccessories.title": "Cat Accessories",
+  "screen.cataccessories.ears": "Ears",
+  "screen.cataccessories.tail": "Tails",
+  "screen.cataccessories.clear_ears": "Remove ears",
+  "screen.cataccessories.clear_tail": "Remove tail",
+  "key.cataccessories.open": "Open accessories",
+  "item.cataccessories.cat_ears": "Cat ears",
+  "item.cataccessories.black_cat_ears": "Black cat ears",
+  "item.cataccessories.white_cat_ears": "White cat ears",
+  "item.cataccessories.orange_cat_ears": "Orange cat ears",
+  "item.cataccessories.cat_tail": "Cat tail",
+  "item.cataccessories.black_cat_tail": "Black cat tail",
+  "item.cataccessories.white_cat_tail": "White cat tail",
+  "item.cataccessories.orange_cat_tail": "Orange cat tail",
+  "item.cataccessories.fox_ears": "Fox ears",
+  "item.cataccessories.fox_tail": "Fox tail",
+  "item.cataccessories.bunny_ears": "Bunny ears"
+}
