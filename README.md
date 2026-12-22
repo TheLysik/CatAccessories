@@ -1,16 +1,31 @@
 # Cat Accessories
-A NeoForge 1.21.1 cosmetic accessory mod.
 
-## Requirements
-- Minecraft 1.21.1
-- NeoForge 21.1.172
-- Java 21
+A cosmetic NeoForge mod for Minecraft 1.21.1. No Curios, Trinkets, or other accessory-slot dependency is required.
+
+## Current implementation
+
+- Cat, fox, and bunny ear items plus several tail variants.
+- A dedicated creative tab containing the accessory items.
+- Separate persistent player data for ears and tail.
+- Server-authoritative equip requests: the selected accessory must be in the player's inventory; equipping returns the previous accessory to the inventory.
+- Multiplayer synchronization for equipped accessories, including when a player joins.
+- Accessory selection screen, opened with **O** (changeable in Controls).
+- Client-side player rendering and a gently animated tail.
 
 ## Build
-Run `gradle build`. The mod jar will be in `build/libs/`.
 
-## Development status
-Version 0.1.0 establishes the NeoForge project and registers the first accessory item set. Equipment slots, persistent equipment data, multiplayer synchronization, the accessory screen and 3D player rendering are upcoming milestones.
+Requires Java 21.
 
-## License
-MIT
+```bash
+gradle build
+```
+
+The distributable jar is created in `build/libs`.
+
+## Install
+
+Install NeoForge for Minecraft 1.21.1, then place the built mod jar in the `mods` folder. For multiplayer, the mod must be installed on both client and server.
+
+## Notes
+
+This project is being developed against NeoForge 1.21.1. Automated compilation is checked with GitHub Actions; a successful compile is not a substitute for in-game testing on a client and a dedicated server.
