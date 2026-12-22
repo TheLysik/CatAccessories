@@ -3,6 +3,7 @@ package dev.thelysik.cataccessories.client;
 import dev.thelysik.cataccessories.network.AccessoryPackets;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -14,21 +15,21 @@ public final class AccessoryScreen extends Screen {
     @Override protected void init() {
         int left = (this.width - 300) / 2;
         int top = (this.height - 190) / 2;
-        addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable("screen.cataccessories.clear_ears"),
+        addRenderableWidget(Button.builder(Component.translatable("screen.cataccessories.clear_ears"),
                 b -> PacketDistributor.sendToServer(new AccessoryPackets.SetAccessory("ears", "none")))
                 .bounds(left + 8, top + 32, 136, 20).build());
-        addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable("screen.cataccessories.clear_tail"),
+        addRenderableWidget(Button.builder(Component.translatable("screen.cataccessories.clear_tail"),
                 b -> PacketDistributor.sendToServer(new AccessoryPackets.SetAccessory("tail", "none")))
                 .bounds(left + 156, top + 32, 136, 20).build());
         for (int i=0;i<EARS.length;i++) {
             final String id=EARS[i];
-            addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable("item.cataccessories."+id),
+            addRenderableWidget(Button.builder(Component.translatable("item.cataccessories."+id),
                     b -> PacketDistributor.sendToServer(new AccessoryPackets.SetAccessory("ears", id)))
                     .bounds(left+8+(i%2)*70, top+62+(i/2)*25, 66, 20).build());
         }
         for (int i=0;i<TAILS.length;i++) {
             final String id=TAILS[i];
-            addRenderableWidget(net.minecraft.client.gui.components.Button.builder(Component.translatable("item.cataccessories."+id),
+            addRenderableWidget(Button.builder(Component.translatable("item.cataccessories."+id),
                     b -> PacketDistributor.sendToServer(new AccessoryPackets.SetAccessory("tail", id)))
                     .bounds(left+156+(i%2)*70, top+62+(i/2)*25, 66, 20).build());
         }
