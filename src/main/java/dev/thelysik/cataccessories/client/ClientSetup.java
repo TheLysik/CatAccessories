@@ -6,24 +6,22 @@ import dev.thelysik.cataccessories.network.AccessoryPackets;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.InputConstants;
 import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid=CatAccessories.MOD_ID, value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
 public final class ClientSetup {
     public static final KeyMapping OPEN_MENU = new KeyMapping("key.cataccessories.open",
-            KeyConflictContext.IN_GAME, net.minecraft.network.chat.Component.translatable("key.categories.misc").getString().isEmpty()
-            ? net.minecraft.network.chat.Component.translatable("key.categories.misc").getString()
-            : net.minecraft.network.chat.Component.translatable("key.categories.misc").getString(),
-            net.minecraft.network.chat.Component.translatable("key.categories.misc").getString());
+            KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, "key.categories.misc");
 
     @SubscribeEvent public static void registerKeys(RegisterKeyMappingsEvent event) { event.register(OPEN_MENU); }
 
@@ -41,7 +39,7 @@ public final class ClientSetup {
         var level = Minecraft.getInstance().level;
         if (level == null) return;
         try {
-            var player = level.getPlayerByUUID(java.util.UUID.fromString(packet.player()));
+            Player player = level.getPlayerByUUID(java.util.UUID.fromString(packet.player()));
             if (player != null) {
                 player.setData(ModAttachments.EARS, packet.ears());
                 player.setData(ModAttachments.TAIL, packet.tail());
