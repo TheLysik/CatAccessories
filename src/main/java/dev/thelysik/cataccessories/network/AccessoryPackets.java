@@ -2,7 +2,6 @@ package dev.thelysik.cataccessories.network;
 
 import dev.thelysik.cataccessories.CatAccessories;
 import dev.thelysik.cataccessories.data.ModAttachments;
-import dev.thelysik.cataccessories.client.ClientSetup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -11,8 +10,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.DistExecutor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -42,9 +39,6 @@ public final class AccessoryPackets {
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
         registrar.playToServer(SetAccessory.TYPE, SetAccessory.CODEC, AccessoryPackets::handleSet);
-        registrar.playToClient(SyncAccessory.TYPE, SyncAccessory.CODEC,
-                (packet, context) -> context.enqueueWork(() ->
-                        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientSetup.handleSync(packet))));
     }
 
     private static void handleSet(SetAccessory packet, IPayloadContext context) {
