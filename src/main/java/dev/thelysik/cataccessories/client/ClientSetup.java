@@ -5,17 +5,14 @@ import dev.thelysik.cataccessories.data.ModAttachments;
 import dev.thelysik.cataccessories.network.AccessoryPackets;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import com.mojang.blaze3d.platform.InputConstants;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.InputConstants;
 import org.lwjgl.glfw.GLFW;
 
 @EventBusSubscriber(modid=CatAccessories.MOD_ID, value=Dist.CLIENT, bus=EventBusSubscriber.Bus.MOD)
