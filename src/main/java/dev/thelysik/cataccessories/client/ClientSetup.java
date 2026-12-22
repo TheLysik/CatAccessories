@@ -11,6 +11,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
@@ -21,6 +22,11 @@ public final class ClientSetup {
             KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, "key.categories.misc");
 
     @SubscribeEvent public static void registerKeys(RegisterKeyMappingsEvent event) { event.register(OPEN_MENU); }
+
+    @SubscribeEvent public static void registerClientPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1").playToClient(AccessoryPackets.SyncAccessory.TYPE, AccessoryPackets.SyncAccessory.CODEC,
+                (packet, context) -> context.enqueueWork(() -> handleSync(packet)));
+    }
 
     @EventBusSubscriber(modid=CatAccessories.MOD_ID, value=Dist.CLIENT)
     public static final class Ticks {
