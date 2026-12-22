@@ -1,0 +1,19 @@
+{
+  "screen.cataccessories.title": "Аксессуары",
+  "screen.cataccessories.ears": "Уши",
+  "screen.cataccessories.tail": "Хвосты",
+  "screen.cataccessories.clear_ears": "Снять уши",
+  "screen.cataccessories.clear_tail": "Снять хвост",
+  "key.cataccessories.open": "Открыть аксессуары",
+  "item.cataccessories.cat_ears": "Кошачьи ушки",
+  "item.cataccessories.black_cat_ears": "Чёрные кошачьи ушки",
+  "item.cataccessories.white_cat_ears": "Белые кошачьи ушки",
+  "item.cataccessories.orange_cat_ears": "Рыжие кошачьи ушки",
+  "item.cataccessories.cat_tail": "Кошачий хвост",
+  "item.cataccessories.black_cat_tail": "Чёрный кошачий хвост",
+  "item.cataccessories.white_cat_tail": "Белый кошачий хвост",
+  "item.cataccessories.orange_cat_tail": "Рыжий кошачий хвост",
+  "item.cataccessories.fox_ears": "Лисьи уши",
+  "item.cataccessories.fox_tail": "Лисий хвост",
+  "item.cataccessories.bunny_ears": "Заячьи уши"
+}
