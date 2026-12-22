@@ -12,7 +12,7 @@ public final class AccessoryEvents {
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer joining)) return;
-        for (ServerPlayer online : joining.server.getPlayerList().getPlayers()) {
+        for (ServerPlayer online : joining.getServer().getPlayerList().getPlayers()) {
             AccessoryPackets.SyncAccessory packet = new AccessoryPackets.SyncAccessory(
                     online.getUUID().toString(),
                     online.getData(ModAttachments.EARS),
