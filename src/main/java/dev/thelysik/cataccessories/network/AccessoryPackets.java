@@ -9,7 +9,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -83,6 +82,5 @@ public final class AccessoryPackets {
         PacketDistributor.sendToAllPlayers(new SyncAccessory(player.getUUID().toString(),
                 player.getData(ModAttachments.EARS), player.getData(ModAttachments.TAIL)));
     }
-
     private AccessoryPackets() {}
 }
