@@ -14,7 +14,7 @@ import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 @EventBusSubscriber(modid=CatAccessories.MOD_ID, value=Dist.CLIENT)
 public final class AccessoryRenderer {
     @SubscribeEvent
-    public static void render(RenderPlayerEvent.Pre event) {
+    public static void render(RenderPlayerEvent.Post event) {
         Player player = event.getEntity();
         String ears = player.getData(ModAttachments.EARS);
         String tail = player.getData(ModAttachments.TAIL);
