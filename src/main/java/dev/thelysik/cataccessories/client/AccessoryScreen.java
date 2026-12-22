@@ -8,13 +8,13 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class AccessoryScreen extends Screen {
-    private static final String[] EARS = {"cat_ears","black_cat_ears","white_cat_ears","orange_cat_ears","fox_ears","bunny_ears"};
-    private static final String[] TAILS = {"cat_tail","black_cat_tail","white_cat_tail","orange_cat_tail","fox_tail"};
+    private static final String[] EARS = {"cat_ears","black_cat_ears","white_cat_ears","orange_cat_ears","fox_ears","bunny_ears","glowing_ears","rainbow_ears","star_ears"};
+    private static final String[] TAILS = {"cat_tail","black_cat_tail","white_cat_tail","orange_cat_tail","fox_tail","rainbow_tail"};
     public AccessoryScreen() { super(Component.translatable("screen.cataccessories.title")); }
 
     @Override protected void init() {
         int left = (this.width - 300) / 2;
-        int top = (this.height - 190) / 2;
+        int top = (this.height - 230) / 2;
         addRenderableWidget(Button.builder(Component.translatable("screen.cataccessories.clear_ears"),
                 b -> PacketDistributor.sendToServer(new AccessoryPackets.SetAccessory("ears", "none")))
                 .bounds(left + 8, top + 32, 136, 20).build());
@@ -37,8 +37,8 @@ public final class AccessoryScreen extends Screen {
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics, mouseX, mouseY, partialTick);
-        int left=(width-300)/2, top=(height-190)/2;
-        graphics.fill(left,top,left+300,top+190,0xE820202B);
+        int left=(width-300)/2, top=(height-230)/2;
+        graphics.fill(left,top,left+300,top+230,0xE820202B);
         graphics.drawCenteredString(font,title,width/2,top+10,0xFFFFFF);
         graphics.drawString(font,Component.translatable("screen.cataccessories.ears"),left+8,top+55,0xFFB7DDFB);
         graphics.drawString(font,Component.translatable("screen.cataccessories.tail"),left+156,top+55,0xFFFFC5D8);

@@ -11,6 +11,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.DistExecutor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -41,7 +43,8 @@ public final class AccessoryPackets {
         var registrar = event.registrar("1");
         registrar.playToServer(SetAccessory.TYPE, SetAccessory.CODEC, AccessoryPackets::handleSet);
         registrar.playToClient(SyncAccessory.TYPE, SyncAccessory.CODEC,
-                (packet, context) -> context.enqueueWork(() -> ClientSetup.handleSync(packet)));
+                (packet, context) -> context.enqueueWork(() ->
+                        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientSetup.handleSync(packet))));
     }
 
     private static void handleSet(SetAccessory packet, IPayloadContext context) {

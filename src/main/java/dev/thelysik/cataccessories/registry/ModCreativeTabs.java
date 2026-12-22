@@ -27,6 +27,10 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.FOX_EARS.get());
                         output.accept(ModItems.FOX_TAIL.get());
                         output.accept(ModItems.BUNNY_EARS.get());
+                        output.accept(ModItems.GLOWING_EARS.get());
+                        output.accept(ModItems.RAINBOW_EARS.get());
+                        output.accept(ModItems.STAR_EARS.get());
+                        output.accept(ModItems.RAINBOW_TAIL.get());
                     }).build());
     private ModCreativeTabs() {}
 }
