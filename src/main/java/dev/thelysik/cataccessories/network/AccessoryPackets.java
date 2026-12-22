@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -39,6 +40,19 @@ public final class AccessoryPackets {
     public static void register(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar("1");
         registrar.playToServer(SetAccessory.TYPE, SetAccessory.CODEC, AccessoryPackets::handleSet);
+        registrar.playToClient(SyncAccessory.TYPE, SyncAccessory.CODEC, AccessoryPackets::handleSync);
+    }
+
+    private static void handleSync(SyncAccessory packet, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            try {
+                Player target = context.player().level().getPlayerByUUID(java.util.UUID.fromString(packet.player()));
+                if (target != null) {
+                    target.setData(ModAttachments.EARS, packet.ears());
+                    target.setData(ModAttachments.TAIL, packet.tail());
+                }
+            } catch (IllegalArgumentException ignored) {}
+        });
     }
 
     private static void handleSet(SetAccessory packet, IPayloadContext context) {
