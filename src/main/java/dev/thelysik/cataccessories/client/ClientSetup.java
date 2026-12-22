@@ -1,17 +1,13 @@
 package dev.thelysik.cataccessories.client;
 
 import dev.thelysik.cataccessories.CatAccessories;
-import dev.thelysik.cataccessories.data.ModAttachments;
-import dev.thelysik.cataccessories.network.AccessoryPackets;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.player.Player;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import org.lwjgl.glfw.GLFW;
@@ -23,11 +19,6 @@ public final class ClientSetup {
 
     @SubscribeEvent public static void registerKeys(RegisterKeyMappingsEvent event) { event.register(OPEN_MENU); }
 
-    @SubscribeEvent public static void registerClientPayloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(AccessoryPackets.SyncAccessory.TYPE, AccessoryPackets.SyncAccessory.CODEC,
-                (packet, context) -> context.enqueueWork(() -> handleSync(packet)));
-    }
-
     @EventBusSubscriber(modid=CatAccessories.MOD_ID, value=Dist.CLIENT)
     public static final class Ticks {
         @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
@@ -38,16 +29,5 @@ public final class ClientSetup {
         }
     }
 
-    public static void handleSync(AccessoryPackets.SyncAccessory packet) {
-        var level = Minecraft.getInstance().level;
-        if (level == null) return;
-        try {
-            Player player = level.getPlayerByUUID(java.util.UUID.fromString(packet.player()));
-            if (player != null) {
-                player.setData(ModAttachments.EARS, packet.ears());
-                player.setData(ModAttachments.TAIL, packet.tail());
-            }
-        } catch (IllegalArgumentException ignored) {}
-    }
     private ClientSetup() {}
 }
